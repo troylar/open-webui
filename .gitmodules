@@ -1,0 +1,7 @@
+[submodule "open-webui"]
+	path = open-webui
+	url = https://github.com/troylar/open-webui.git
+	branch = main
+[submodule "open-ghl-mcp"]
+	path = open-ghl-mcp
+	url = https://github.com/troylar/open-ghl-mcp.git

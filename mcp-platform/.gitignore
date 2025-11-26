@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Docker
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp

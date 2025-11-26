@@ -1,0 +1,9 @@
+{
+  "name": "clickup",
+  "description": "ClickUp MCP Server - Task and project management",
+  "package": "@taazkareem/clickup-mcp-server@latest",
+  "command": "npx",
+  "args": ["-y", "@taazkareem/clickup-mcp-server@latest"],
+  "env_vars": ["CLICKUP_API_KEY", "CLICKUP_TEAM_ID"],
+  "docs": "https://github.com/taazkareem/clickup-mcp-server"
+}

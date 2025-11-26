@@ -1,0 +1,45 @@
+services:
+  # MCP Gateway - Proxies to all MCP servers
+  mcp-gateway:
+    image: ghcr.io/open-webui/mcpo:main
+    container_name: mcp-gateway
+    restart: unless-stopped
+    environment:
+      - MCPO_API_KEY=${MCP_API_KEY}
+    volumes:
+      - ./mcp-servers.json:/config.json:ro
+    command: --config /config.json --port 8000 --api-key ${MCP_API_KEY}
+    networks:
+      - mcp-network
+
+  # User Access Proxy - Filters by user email
+  mcp-user-proxy:
+    build: ./proxy
+    container_name: mcp-user-proxy
+    restart: unless-stopped
+    depends_on:
+      - mcp-gateway
+    environment:
+      - MCP_BACKEND_URL=http://mcp-gateway:8000
+      - MCP_API_KEY=${MCP_API_KEY}
+      - USER_ACCESS_CONFIG=/config/user-access.json
+      - CONFIG_CACHE_TTL=300
+    volumes:
+      - ./proxy/user-access.json:/config/user-access.json:ro
+    networks:
+      - mcp-network
+      - traefik-network
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.mcp.rule=Host(`mcp.troylarson.com`)
+      - traefik.http.routers.mcp.tls=true
+      - traefik.http.routers.mcp.entrypoints=websecure
+      - traefik.http.routers.mcp.tls.certresolver=myresolver
+      - traefik.http.services.mcp.loadbalancer.server.port=8000
+
+networks:
+  mcp-network:
+    driver: bridge
+  traefik-network:
+    external: true
+    name: open-webui-setup_traefik-network

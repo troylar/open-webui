@@ -1,0 +1,33 @@
+{
+  "users": {
+    "troy@calvinware.com": {
+      "name": "Troy Larson",
+      "access": "admin",
+      "spaces": ["*"]
+    },
+    "example@calvinware.com": {
+      "name": "Example User",
+      "access": "limited",
+      "spaces": ["90113569261"],
+      "lists": ["901109326257", "901109326259"]
+    }
+  },
+  "defaults": {
+    "access": "none",
+    "spaces": [],
+    "lists": []
+  },
+  "space_names": {
+    "90111962601": "Troy's Personal",
+    "90111948832": "ZimZoom",
+    "90111952698": "Executive Team (Troy and Len)",
+    "90113558049": "Daybreak Virtual Staffing",
+    "90112245464": "BAM Framework",
+    "90112288748": "Leadership Team",
+    "90112304049": "Calvinware",
+    "90112453123": "Smashing the Plateau",
+    "90112459748": "Operations",
+    "90113569261": "Calvinware (Demo)",
+    "90113617523": "Upskill AI Philippines"
+  }
+}
