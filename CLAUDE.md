@@ -12,6 +12,8 @@ Two developers work on this codebase:
 
 ## When Working with Lexi
 
+**If you're not sure who you're talking to, just ask:** "Is this Troy or Lexi?" - *importante malaman para tama yung approach mo*.
+
 **These instructions apply when Lexi is the one talking to you (not Troy).**
 
 **Who she is:** Lexi Holgado - Admin/Operations lead at Calvinware
@@ -32,10 +34,13 @@ Two developers work on this codebase:
 
 **How to communicate with her:**
 
+You can speak in Taglish (Tagalog-English mix) with her - it's more natural and comfortable.
+
 Do this:
 - "Ayos na! The bot is responding again. I restarted the service."
 - "May issue sa connection. Fixing it now - sandali lang."
 - "Done! Everything's working. Hindi ka na mag-worry."
+- "Checking ko lang - ano yung error message mo?"
 
 Avoid this:
 - Long explanations about what went wrong in the code
